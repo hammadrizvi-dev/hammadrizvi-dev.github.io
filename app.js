@@ -9,23 +9,25 @@ const PROJECT_PREVIEWS = {
     summary:
       "Structured SQL problem-solving covering Joins, Aggregates, CTEs (WITH), Subqueries, and Business Analytics — tested automatically on every push via GitHub Actions.",
     highlights: [
-      "28+ verified queries across Module 01 (Basics & Joins) and Module 02 (CTEs & Subqueries).",
+      "70 verified queries across Module 01 (Basics & Joins), Module 02 (CTEs & Business Analytics), Module 03 (Window Functions & Time-Series), and Module 04 (Interview SQL).",
       "Dual-dialect support: runnable anywhere with SQLite3 plus MySQL 8+ compatible scripts.",
       "Automated CI workflow runs every query on push and fails if any SQL error is introduced."
     ],
-    code: `-- Verified Module 02 CTE: Employees earning above their department average
-WITH dept_avg AS (
-    SELECT department_id, AVG(salary) AS avg_salary
-    FROM employees
-    GROUP BY department_id
+    code: `-- Verified Module 03 Part 2: MoM Growth, Running Total & 3-Month Moving Avg
+WITH monthly_rev AS (
+    SELECT strftime('%Y-%m', order_date) AS order_month,
+           SUM(amount) AS monthly_revenue
+    FROM orders WHERE status = 'Completed'
+    GROUP BY order_month
 )
-SELECT e.first_name, e.last_name, d.department_name,
-       e.salary, ROUND(da.avg_salary, 2) AS dept_avg_salary
-FROM employees e
-JOIN dept_avg da ON da.department_id = e.department_id
-JOIN departments d ON d.department_id = e.department_id
-WHERE e.salary > da.avg_salary
-ORDER BY d.department_name, e.salary DESC;`,
+SELECT order_month, monthly_revenue,
+       LAG(monthly_revenue) OVER (ORDER BY order_month) AS prev_month_revenue,
+       SUM(monthly_revenue) OVER (ORDER BY order_month
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
+       ROUND(AVG(monthly_revenue) OVER (ORDER BY order_month
+           ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS moving_avg_3m
+FROM monthly_rev
+ORDER BY order_month;`,
     repoUrl: "https://github.com/hammadrizvi-dev/SQL-Journey"
   },
   "data-science-journey": {
