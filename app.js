@@ -9,7 +9,7 @@ const PROJECT_PREVIEWS = {
     summary:
       "Structured SQL problem-solving covering Joins, Aggregates, CTEs (WITH), Subqueries, and Business Analytics — tested automatically on every push via GitHub Actions.",
     highlights: [
-      "70 verified queries across Module 01 (Basics & Joins), Module 02 (CTEs & Business Analytics), Module 03 (Window Functions & Time-Series), and Module 04 (Interview SQL).",
+      "100 verified queries across Module 01 (Basics & Joins), Module 02 (CTEs & Business Analytics), Module 03 (Window Functions & Time-Series), and Module 04 (Interview SQL 50 Capstone).",
       "Dual-dialect support: runnable anywhere with SQLite3 plus MySQL 8+ compatible scripts.",
       "Automated CI workflow runs every query on push and fails if any SQL error is introduced."
     ],
@@ -80,19 +80,38 @@ io.on("connection", (socket) => {
 };
 
 const CODE_SNIPPETS = {
-  sql: `-- SQL-Journey · Module 02 (Verified by GitHub Actions CI)
-WITH proj_hours AS (
-    SELECT p.project_id, p.project_name, p.budget,
-           SUM(ep.hours_worked) AS total_hours
-    FROM projects p
-    JOIN employee_projects ep ON ep.project_id = p.project_id
-    GROUP BY p.project_id, p.project_name, p.budget
+  sql: `-- SQL-Journey · Module 03 Part 2 (Verified by GitHub Actions CI)
+WITH monthly_rev AS (
+    SELECT strftime('%Y-%m', order_date) AS order_month,
+           SUM(amount) AS monthly_revenue
+    FROM orders WHERE status = 'Completed'
+    GROUP BY order_month
 )
-SELECT project_name, budget, total_hours,
-       ROUND(1.0 * budget / total_hours, 2) AS budget_per_hour
-FROM proj_hours
-WHERE total_hours > 0
-ORDER BY budget_per_hour DESC;`,
+SELECT order_month, monthly_revenue,
+       LAG(monthly_revenue) OVER (ORDER BY order_month) AS prev_month_revenue,
+       SUM(monthly_revenue) OVER (ORDER BY order_month
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
+       ROUND(AVG(monthly_revenue) OVER (ORDER BY order_month
+           ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS moving_avg_3m
+FROM monthly_rev
+ORDER BY order_month;`,
+  division: `-- SQL-Journey · Module 04 Relational Division (All Active Projects)
+WITH active_req AS (
+    SELECT COUNT(*) AS req_count FROM projects WHERE status = 'Active'
+),
+emp_active AS (
+    SELECT ep.employee_id, COUNT(DISTINCT ep.project_id) AS active_cnt
+    FROM employee_projects ep
+    JOIN projects p ON p.project_id = ep.project_id
+    WHERE p.status = 'Active'
+    GROUP BY ep.employee_id
+)
+SELECT e.first_name || ' ' || e.last_name AS employee_name,
+       ea.active_cnt AS active_projects_covered
+FROM emp_active ea
+JOIN employees e ON e.employee_id = ea.employee_id
+CROSS JOIN active_req ar
+WHERE ea.active_cnt = ar.req_count;`,
   python: `# Data-Science-Journey · Clean Relative Pipeline
 import pandas as pd
 import seaborn as sns
@@ -107,7 +126,7 @@ cohort = (
       .sort_values(ascending=False)
 )
 print(cohort.round(1))`,
-  ci: `# .github/workflows/sql-ci.yml — Automated Verification on Every Push
+  ci: `# .github/workflows/sql-ci.yml — 100 Verified Queries on Every Push
 name: SQL Verification CI
 on: [push, pull_request]
 jobs:
@@ -118,8 +137,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y sqlite3
       - run: |
           sqlite3 -bail test.db < 01-basics-and-joins/sqlite/01_schema_and_seed.sql
-          sqlite3 -bail test.db < 01-basics-and-joins/sqlite/03_solutions.sql > /dev/null
-          sqlite3 -bail test.db < 02-ctes-and-subqueries/sqlite/02_solutions.sql > /dev/null`
+          sqlite3 -bail test.db < 04-interview-sql-50/sqlite/02_solutions.sql > /dev/null
+          sqlite3 -bail test.db < 04-interview-sql-50/batch3-capstone/02_solutions.sql > /dev/null`
 };
 
 // 1. Theme Toggle (Light Editorial Paper <-> Dark Editorial Ink)
