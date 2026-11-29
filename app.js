@@ -9,8 +9,8 @@ const PROJECT_PREVIEWS = {
     summary:
       "Structured SQL problem-solving covering Joins, Aggregates, CTEs (WITH), Subqueries, and Business Analytics — tested automatically on every push via GitHub Actions.",
     highlights: [
-      "100 verified queries across Module 01 (Basics & Joins), Module 02 (CTEs & Business Analytics), Module 03 (Window Functions & Time-Series), and Module 04 (Interview SQL 50 Capstone).",
-      "Dual-dialect support: runnable anywhere with SQLite3 plus MySQL 8+ compatible scripts.",
+      "116 verified queries across 5 complete modules: Basics & Joins (18), CTEs & Business Analytics (20), Window Functions & Time-Series (20), Interview SQL 50 Capstone (42), and E-Commerce Sales Case Study (16).",
+      "Covers production SQL essentials: CHECK/UNIQUE/FK constraints, performance indexes, reusable views, ACID transactions, RFM segmentation, and Market Basket analysis.",
       "Automated CI workflow runs every query on push and fails if any SQL error is introduced."
     ],
     code: `-- Verified Module 03 Part 2: MoM Growth, Running Total & 3-Month Moving Avg
@@ -126,7 +126,7 @@ cohort = (
       .sort_values(ascending=False)
 )
 print(cohort.round(1))`,
-  ci: `# .github/workflows/sql-ci.yml — 100 Verified Queries on Every Push
+  ci: `# .github/workflows/sql-ci.yml — 116 Verified Queries on Every Push
 name: SQL Verification CI
 on: [push, pull_request]
 jobs:
@@ -137,8 +137,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y sqlite3
       - run: |
           sqlite3 -bail test.db < 01-basics-and-joins/sqlite/01_schema_and_seed.sql
-          sqlite3 -bail test.db < 04-interview-sql-50/sqlite/02_solutions.sql > /dev/null
-          sqlite3 -bail test.db < 04-interview-sql-50/batch3-capstone/02_solutions.sql > /dev/null`
+          sqlite3 -bail test.db < 04-interview-sql-50/batch3-capstone/02_solutions.sql > /dev/null
+          sqlite3 -bail ecommerce.db < 05-ecommerce-case-study/01_schema_and_seed.sql
+          sqlite3 -bail ecommerce.db < 05-ecommerce-case-study/03_solutions.sql > /dev/null`
 };
 
 // 1. Theme Toggle (Light Editorial Paper <-> Dark Editorial Ink)
