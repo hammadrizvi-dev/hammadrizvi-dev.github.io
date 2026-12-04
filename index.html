@@ -19,6 +19,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html" class="active">Home</a>
         <a href="projects.html">Projects</a>
+        <a href="explainers.html">Explainers</a>
         <a href="about.html">About</a>
         <a href="resume.html">Resume</a>
       </nav>
@@ -43,8 +44,8 @@
           </p>
           <div class="hero-cta">
             <a href="projects.html" class="btn btn-primary">Explore Projects →</a>
+            <a href="explainers.html" class="btn btn-secondary">Study &amp; Explainers</a>
             <a href="resume.html" class="btn btn-secondary">View Resume / CV</a>
-            <a href="assets/hammad-week1-engineering-dossier.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Week 1 Dossier (PDF) ↗</a>
           </div>
         </div>
 
@@ -112,6 +113,26 @@
         <div class="grid-3">
           <article class="card">
             <div class="card-meta">
+              <span class="cat-label">Python 3.12 · Benchmarks</span>
+              <span class="badge-live">CI Passing</span>
+            </div>
+            <h3>python-data-toolkit-2027</h3>
+            <p>
+              Tested stdlib data utilities &amp; benchmarks: <code>Counter</code> event aggregator (232.8x faster) and O(n) sliding window rolling mean (28.9x faster), backed by 11 pytest checks.
+            </p>
+            <div class="tags">
+              <span class="tag">Python 3.12</span>
+              <span class="tag">pytest CI</span>
+              <span class="tag">Benchmarks</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" data-preview="python-data-toolkit">Inspect Preview</button>
+              <a href="https://github.com/hammadrizvi-dev/python-data-toolkit-2027" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
               <span class="cat-label">SQL · CI Verified</span>
               <span class="badge-live">CI Passing</span>
             </div>
@@ -149,26 +170,6 @@
               <a href="https://github.com/hammadrizvi-dev/Data-Science-Journey" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub ↗</a>
             </div>
           </article>
-
-          <article class="card">
-            <div class="card-meta">
-              <span class="cat-label">Full-Stack Web</span>
-              <span class="badge-live">Shipped</span>
-            </div>
-            <h3>Chatify</h3>
-            <p>
-              Real-time messaging web app built with Node.js, Express, MongoDB, Socket.IO, and JWT authentication with a full deployment guide.
-            </p>
-            <div class="tags">
-              <span class="tag">Node.js</span>
-              <span class="tag">Socket.IO</span>
-              <span class="tag">MongoDB</span>
-            </div>
-            <div class="card-actions">
-              <button class="btn btn-primary btn-sm" data-preview="chatify">Inspect Preview</button>
-              <a href="https://github.com/hammadrizvi-dev/Chatify" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub ↗</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -186,7 +187,8 @@
         <div class="code-window">
           <div class="code-bar">
             <div class="code-tabs">
-              <button class="code-tab active" data-snippet="sql">Time-Series LAG (SQL)</button>
+              <button class="code-tab active" data-snippet="toolkit">Sliding Window (Python)</button>
+              <button class="code-tab" data-snippet="sql">Time-Series LAG (SQL)</button>
               <button class="code-tab" data-snippet="division">Relational Division (SQL)</button>
               <button class="code-tab" data-snippet="python">EDA Pipeline (Python)</button>
               <button class="code-tab" data-snippet="ci">GitHub Actions CI</button>

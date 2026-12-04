@@ -3,6 +3,26 @@
    ========================================================================== */
 
 const PROJECT_PREVIEWS = {
+  "python-data-toolkit": {
+    eyebrow: "Python 3.12 · Verified Benchmarks & CS",
+    title: "python-data-toolkit-2027",
+    summary:
+      "Pure Python standard-library utilities, measured benchmarks, Hinglish study notes, and 11 pytest checks verified on every push in GitHub Actions.",
+    highlights: [
+      "01-event-frequency: Counting 30,000 events (400 keys) cut from 169.78 ms (list scan) to 1.65 ms (dict.get) and 0.73 ms (Counter) — 232.8x speedup.",
+      "02-sliding-window: O(n) incremental rolling mean cut 50,000-point runtime from 112.02 ms to 3.88 ms (28.9x faster, max drift 1.38e-12) plus variable two-pointer window.",
+      "Includes native Mermaid architecture flows, Matplotlib benchmark plots, and companion 16:9 interactive explainer decks."
+    ],
+    code: `# Verified 02-sliding-window/sliding_window.py (112.02 ms -> 3.88 ms)
+def rolling_mean_sliding(values, window: int) -> list[float]:
+    running_sum = float(sum(values[:window]))
+    means = [running_sum / window]
+    for i in range(window, len(values)):
+        running_sum += values[i] - values[i - window]
+        means.append(running_sum / window)
+    return means`,
+    repoUrl: "https://github.com/hammadrizvi-dev/python-data-toolkit-2027"
+  },
   "sql-journey": {
     eyebrow: "SQL · Automated GitHub Actions CI",
     title: "SQL-Journey (MySQL & SQLite)",
@@ -80,6 +100,19 @@ io.on("connection", (socket) => {
 };
 
 const CODE_SNIPPETS = {
+  toolkit: `# python-data-toolkit-2027 · O(n) Sliding Window (28.9x faster, pytest CI)
+def rolling_mean_sliding(values, window: int) -> list[float]:
+    if window <= 0:
+        raise ValueError("window must be positive")
+    if window > len(values):
+        return []
+    running_sum = float(sum(values[:window]))
+    means = [running_sum / window]
+    for i in range(window, len(values)):
+        running_sum += values[i] - values[i - window]
+        means.append(running_sum / window)
+    return means
+# Measured on 50,000 points, window=500 -> 3.88 ms vs 112.02 ms naive slice sum`,
   sql: `-- SQL-Journey · Module 03 Part 2 (Verified by GitHub Actions CI)
 WITH monthly_rev AS (
     SELECT strftime('%Y-%m', order_date) AS order_month,
@@ -228,7 +261,8 @@ function initCodeWindow() {
   const codeBody = document.getElementById("live-code-body");
   if (!codeBody) return;
 
-  let activeKey = "sql";
+  const activeBtn = document.querySelector(".code-tab.active");
+  let activeKey = (activeBtn && activeBtn.dataset.snippet) || "toolkit";
   codeBody.textContent = CODE_SNIPPETS[activeKey];
 
   document.querySelectorAll(".code-tab").forEach((tab) => {

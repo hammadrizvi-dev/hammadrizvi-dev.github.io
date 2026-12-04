@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study &amp; Visual Explainers | Hammad Rizvi</title>
+  <meta name="description" content="Interactive B.Tech CS, Python benchmarks, and SQL visual slide decks and notes by Hammad Rizvi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>hammadrizvi<span>.tech</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="explainers.html" class="active">Explainers</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle title="Toggle Light/Dark Theme" aria-label="Toggle Theme">☾</button>
+        <a href="resume.html" class="btn btn-primary btn-sm">Resume / CV</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">B.Tech Study &amp; Tech Breakdowns</span>
+            <h1 class="section-title">How it works, shown visually</h1>
+          </div>
+          <a href="https://github.com/hammadrizvi-dev/python-data-toolkit-2027" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Toolkit Repo ↗</a>
+        </div>
+
+        <p class="hero-sub" style="max-width: 72ch; margin-bottom: 32px;">
+          Interactive whiteboard slide decks, verified benchmarks, and Hinglish/English study notes backing my daily short explainers on Instagram, LinkedIn, and YouTube.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-meta">
+              <span class="cat-label">Python + DSA · Slide Deck</span>
+              <span class="badge-live">Interactive 16:9</span>
+            </div>
+            <h3>Sliding Window Rolling Mean (28.9x Faster)</h3>
+            <p>
+              Step-by-step whiteboard deck showing why slice re-summing runs in O(n * k) (112.02 ms) vs incremental O(n) sliding window (3.88 ms) on 50,000 points. Use Left/Right arrow keys to step through.
+            </p>
+            <div class="tags">
+              <span class="tag">O(n) Window</span>
+              <span class="tag">Python 3.12</span>
+              <span class="tag">6 pytest Checks</span>
+            </div>
+            <div class="card-actions">
+              <a href="explainers/sliding-window.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Slides ↗</a>
+              <a href="https://github.com/hammadrizvi-dev/python-data-toolkit-2027/tree/main/02-sliding-window" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Code &amp; Notes ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="cat-label">Python + HashMaps · Benchmark</span>
+              <span class="badge-live">Verified CI</span>
+            </div>
+            <h3>Event Frequency Counter (232.8x Speedup)</h3>
+            <p>
+              Whiteboard sketch comparing linear list scans (169.78 ms) against plain <code>dict.get()</code> (1.65 ms) and C-accelerated <code>collections.Counter</code> (0.73 ms) across 30,000 events.
+            </p>
+            <div class="tags">
+              <span class="tag">Hash Table</span>
+              <span class="tag">Counter</span>
+              <span class="tag">5 pytest Checks</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" data-preview="python-data-toolkit">Inspect Code</button>
+              <a href="https://github.com/hammadrizvi-dev/python-data-toolkit-2027/tree/main/01-event-frequency" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Code &amp; Notes ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="cat-label">SQL · 116 Queries Verified</span>
+              <span class="badge-live">Complete</span>
+            </div>
+            <h3>Silent SQL Traps (NOT IN, LEFT JOIN, Integer Division)</h3>
+            <p>
+              Practical SQL debugging patterns from Modules 01-05: NULL-safe <code>NOT EXISTS</code>, right-table <code>ON</code> filters, floating-point division, and E-Commerce revenue views.
+            </p>
+            <div class="tags">
+              <span class="tag">SQLite CI</span>
+              <span class="tag">CTEs</span>
+              <span class="tag">Window Functions</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" data-preview="sql-journey">Inspect Preview</button>
+              <a href="https://github.com/hammadrizvi-dev/SQL-Journey/blob/main/SQL_FINAL_RECAP.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Read Recap ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="cat-label">B.Tech 5th Sem CS · Series</span>
+              <span class="badge-soon">Publishing Next</span>
+            </div>
+            <h3>DBMS, OS &amp; Networks Visual Decks</h3>
+            <p>
+              Upcoming 4-slide whiteboard explainers + short video breakdowns for ACID transactions, B-Tree vs Hash indexes, Process vs Thread, CPU scheduling, and TCP vs UDP.
+            </p>
+            <div class="tags">
+              <span class="tag">DBMS</span>
+              <span class="tag">OS</span>
+              <span class="tag">Computer Networks</span>
+            </div>
+            <div class="card-actions">
+              <a href="https://github.com/hammadrizvi-dev/python-data-toolkit-2027" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Follow Repo ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow" data-modal-eyebrow></span>
+          <h2 class="section-title" id="modal-title" data-modal-title></h2>
+        </div>
+        <button class="modal-close" data-modal-close aria-label="Close preview">×</button>
+      </div>
+      <p data-modal-summary style="color: var(--ink-muted);"></p>
+      <ul class="modal-list" data-modal-list></ul>
+      <div class="code-window" style="margin-bottom: 20px;">
+        <div class="code-bar"><span>Preview Snippet</span></div>
+        <pre class="code-body" data-modal-code></pre>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-modal-repo>Open on GitHub ↗</a>
+        <button class="btn btn-secondary btn-sm" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Hammad Rizvi · <a href="https://hammadrizvi.tech" style="color: var(--accent);">hammadrizvi.tech</a></p>
+      <div class="footer-links">
+        <a href="https://github.com/hammadrizvi-dev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/hammadrizvi-dev" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:Hammadrizvi346@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
