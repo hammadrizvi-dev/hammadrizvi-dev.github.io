@@ -7,11 +7,11 @@ const PROJECT_PREVIEWS = {
     eyebrow: "Python 3.12 · Verified Benchmarks & CS",
     title: "python-data-toolkit-2027",
     summary:
-      "Pure Python standard-library utilities, measured benchmarks, Hinglish study notes, and 11 pytest checks verified on every push in GitHub Actions.",
+      "Pure Python standard-library utilities, measured benchmarks, Hinglish study notes, and 28 pytest checks verified on every push in GitHub Actions.",
     highlights: [
       "01-event-frequency: Counting 30,000 events (400 keys) cut from 169.78 ms (list scan) to 1.65 ms (dict.get) and 0.73 ms (Counter) — 232.8x speedup.",
       "02-sliding-window: O(n) incremental rolling mean cut 50,000-point runtime from 112.02 ms to 3.88 ms (28.9x faster, max drift 1.38e-12) plus variable two-pointer window.",
-      "Includes native Mermaid architecture flows, Matplotlib benchmark plots, and companion 16:9 interactive explainer decks."
+      "03-nested-json-flattener & 04-web-log-parser: Iterative stack flattener (safe past 1,200 nested levels) and compiled Nginx access log parser computing p95/p99 latency."
     ],
     code: `# Verified 02-sliding-window/sliding_window.py (112.02 ms -> 3.88 ms)
 def rolling_mean_sliding(values, window: int) -> list[float]:
@@ -96,6 +96,40 @@ io.on("connection", (socket) => {
   });
 });`,
     repoUrl: "https://github.com/hammadrizvi-dev/Chatify"
+  },
+  "yt-video-studio": {
+    eyebrow: "TypeScript · Remotion Video Studio",
+    title: "yt-video-studio — Automated Explainer Pipeline",
+    summary:
+      "Remotion + React + TypeScript studio generating short and documentary-style technical videos with automated audio sync and safe-zone audits.",
+    highlights: [
+      "Deterministic 1080x1920 and 16:9 scene composition built on Remotion and React 19.",
+      "CLI workflows for ESLint, TypeScript verification, studio bundles, and channel frame audits.",
+      "Automated voiceover and transcript synchronization across multi-scene explainer timelines."
+    ],
+    code: `# CLI quality & bundle checks in yt-video-studio
+npm run lint     # ESLint + TypeScript typecheck
+npm run check    # Audit channels, assets, safe zones & pacing
+npm run build    # Verify production Remotion bundle`,
+    repoUrl: "https://github.com/hammadrizvi-dev/yt-video-studio"
+  },
+  "portfolio": {
+    eyebrow: "Static Web · Custom Domain (hammadrizvi.tech)",
+    title: "hammadrizvi.tech — Editorial Portfolio",
+    summary:
+      "Fast multi-page portfolio hosted on GitHub Pages with custom Cloudflare DNS, light/dark themes, live GitHub stats, and zero external framework bloat.",
+    highlights: [
+      "Five cleanly structured pages: Home, Projects, Explainers, About, and printable Resume / CV.",
+      "Live GitHub API repo telemetry with clean static fallbacks and keyboard-accessible modals.",
+      "Hosts interactive whiteboard slide decks and verified daily technical assets."
+    ],
+    code: `// Live GitHub Telemetry in app.js
+const res = await fetch("https://api.github.com/users/hammadrizvi-dev");
+const data = await res.json();
+if (typeof data.public_repos === "number") {
+  repoCountEl.textContent = data.public_repos;
+}`,
+    repoUrl: "https://github.com/hammadrizvi-dev/hammadrizvi-dev.github.io"
   }
 };
 
