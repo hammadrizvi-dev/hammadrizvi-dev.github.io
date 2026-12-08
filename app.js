@@ -1,5 +1,5 @@
 /* ==========================================================================
-   hammadrizvi.tech — Interactive Previews, Theme Toggle & Live GitHub Stats
+   hammadrizvi.tech | Interactive Previews, Theme Toggle & Live GitHub Stats
    ========================================================================== */
 
 const PROJECT_PREVIEWS = {
@@ -7,11 +7,11 @@ const PROJECT_PREVIEWS = {
     eyebrow: "Python 3.12 · Verified Benchmarks & CS",
     title: "python-data-toolkit-2027",
     summary:
-      "Pure Python standard-library utilities, measured benchmarks, Hinglish study notes, and 28 pytest checks verified on every push in GitHub Actions.",
+      "Pure Python standard-library utilities, measured benchmarks, revision notes, and 35 pytest checks verified on every push in GitHub Actions.",
     highlights: [
-      "01-event-frequency: Counting 30,000 events (400 keys) cut from 169.78 ms (list scan) to 1.65 ms (dict.get) and 0.73 ms (Counter) — 232.8x speedup.",
-      "02-sliding-window: O(n) incremental rolling mean cut 50,000-point runtime from 112.02 ms to 3.88 ms (28.9x faster, max drift 1.38e-12) plus variable two-pointer window.",
-      "03-nested-json-flattener & 04-web-log-parser: Iterative stack flattener (safe past 1,200 nested levels) and compiled Nginx access log parser computing p95/p99 latency."
+      "01-event-frequency & 02-sliding-window: Counter (232.8x faster than list scan) and O(n) rolling mean (28.9x faster on 50,000 points).",
+      "03-nested-json-flattener & 04-web-log-parser: Iterative stack flattener (safe past 1,200 depth) and Nginx log latency percentiles.",
+      "05-chunked-csv-processor & 06-regex-data-sanitizer: Constant-memory streaming CSV aggregation and compiled regex PII redaction."
     ],
     code: `# Verified 02-sliding-window/sliding_window.py (112.02 ms -> 3.88 ms)
 def rolling_mean_sliding(values, window: int) -> list[float]:
@@ -27,10 +27,10 @@ def rolling_mean_sliding(values, window: int) -> list[float]:
     eyebrow: "SQL · Automated GitHub Actions CI",
     title: "SQL-Journey (MySQL & SQLite)",
     summary:
-      "Structured SQL problem-solving covering Joins, Aggregates, CTEs (WITH), Subqueries, and Business Analytics — tested automatically on every push via GitHub Actions.",
+      "Structured SQL problem-solving covering Joins, Aggregates, CTEs (WITH), Subqueries, and Business Analytics verified automatically on every push via GitHub Actions.",
     highlights: [
-      "116 verified queries across 5 complete modules: Basics & Joins (18), CTEs & Business Analytics (20), Window Functions & Time-Series (20), Interview SQL 50 Capstone (42), and E-Commerce Sales Case Study (16).",
-      "Covers production SQL essentials: CHECK/UNIQUE/FK constraints, performance indexes, reusable views, ACID transactions, RFM segmentation, and Market Basket analysis.",
+      "116 verified queries across 5 complete modules: Basics & Joins (18), CTEs & Business Analytics (20), Window Functions & Time-Series (20), Interview SQL 50 Capstone (42), and E-Commerce Case Study (16).",
+      "Covers production SQL essentials: CHECK/UNIQUE/FK constraints, indexes, reusable views, ACID transactions, RFM segmentation, and an E-Commerce ER schema diagram.",
       "Automated CI workflow runs every query on push and fails if any SQL error is introduced."
     ],
     code: `-- Verified Module 03 Part 2: MoM Growth, Running Total & 3-Month Moving Avg
@@ -51,61 +51,95 @@ ORDER BY order_month;`,
     repoUrl: "https://github.com/hammadrizvi-dev/SQL-Journey"
   },
   "data-science-journey": {
-    eyebrow: "Python · EDA & Visualization",
+    eyebrow: "Python · EDA, Pandas & Visualization",
     title: "Data-Science-Journey",
     summary:
-      "Clean, reproducible repository documenting core NumPy, Pandas, Matplotlib, Seaborn, and end-to-end exploratory data analysis projects.",
+      "Structured repository combining Python OOP & 4 CLI mini-projects, NumPy vectorization benchmarks, Pandas healthcare/smartphone cleaning, Visualization, and EDA case studies.",
     highlights: [
-      "Student Performance Analysis: 4-day end-to-end workflow (cleaning, outlier profiling, demographic correlation).",
-      "IPL Cricket Analytics: ball-by-ball visualization notebooks using Matplotlib & Seaborn.",
-      "Zero hardcoded local paths — every notebook runs cleanly using relative dataset paths."
+      "Student Performance EDA (100 rows): Mean final score 64.3 with study_hours (r = 0.48) and attendance (r = 0.39) correlation plots.",
+      "Titanic Survival EDA (891 rows): Overall 38.4% survival, ranging from 96.8% (Class 1 Female) to 13.5% (Class 3 Male).",
+      "NumPy Vectorization: ndarray * 1.18 + 5.0 across 200,000 floats ran in 2.27 ms vs 22.69 ms Python loop (10.0x faster), with pytest checks passing in CI."
     ],
-    code: `# Student Performance Analysis — Composite Score & Prep Course Impact
+    code: `# Student Performance EDA & Correlation Check (100 rows)
 import pandas as pd
 
-df = pd.read_csv("../data/student_performance.csv")
-df["avg_score"] = df[["math score", "reading score", "writing score"]].mean(axis=1)
-
-summary = (
-    df.groupby("test preparation course")["avg_score"]
-      .agg(["count", "mean", "median"])
-      .round(2)
-)
-print(summary)`,
+df = pd.read_csv("projects/student-performance-analysis/data/student_performance.csv")
+print("Mean final marks:", round(df["final_marks"].mean(), 1))
+print("Study hours corr:", round(df["study_hours"].corr(df["final_marks"]), 2))
+print(df.groupby("gender")[["previous_marks", "final_marks"]].mean().round(1))`,
     repoUrl: "https://github.com/hammadrizvi-dev/Data-Science-Journey"
+  },
+  "c-dsa-foundations": {
+    eyebrow: "C11 & C++17 · Automated CI",
+    title: "C-and-DSA-Foundations",
+    summary:
+      "Modular C11 pointers/memory/file I/O fundamentals and C++17 Design & Analysis of Algorithms library verified with strict -Wall -Wextra -Werror checks on Ubuntu CI.",
+    highlights: [
+      "01-c-fundamentals: Pointers, recursion, dynamic IntVector (malloc/realloc/free), case-insensitive palindrome check, and file I/O tested cleanly.",
+      "02-algorithms-and-dsa: Divide & Conquer MinMax, Bubble/Selection/Quick/Merge Sort, Binary Search, Fractional Knapsack, Prim's and Kruskal's MST.",
+      "Ubuntu CI Benchmarks (6,000 ints, -O2): QuickSort (0.252 ms) and MergeSort (0.478 ms) vs BubbleSort (12.732 ms) and SelectionSort (34.502 ms)."
+    ],
+    code: `// Kruskal's MST with Union-Find path compression (algorithms.cpp)
+for (const MstEdge &e : sorted_edges) {
+    if (dsu.unite(e.u, e.v)) {
+        total_weight += e.weight;
+        chosen.push_back(e);
+    }
+}`,
+    repoUrl: "https://github.com/hammadrizvi-dev/C-and-DSA-Foundations"
+  },
+  "java-core-oop": {
+    eyebrow: "Java · OOP, Threads & Swing CI",
+    title: "Java-Core-and-OOP",
+    summary:
+      "Core Java fundamentals, interface polymorphism, custom exceptions, data structures, Producer-Consumer multithreading, and Swing desktop GUIs checked in CI.",
+    highlights: [
+      "OOP & Exceptions: Payment interface polymorphism (UPI, Card, Cash), BankAccount overdraft checks (InsufficientBalanceException), and bound/vetoable JavaBeans.",
+      "Data Structures & Concurrency: ArrayStack, wraparound CircularQueue, synchronized BoundedBuffer with wait/notifyAll, and UpperCaseFile stream transform.",
+      "Verified by 7 core checks in CoreTestRunner plus headless javac builds for ScientificCalculator, MiniWord, and AnalogClockPanel."
+    ],
+    code: `// Synchronized wait/notifyAll queue (BoundedBuffer.java)
+public synchronized void put(int item) throws InterruptedException {
+    while (items.size() == capacity) {
+        wait();
+    }
+    items.add(item);
+    notifyAll();
+}`,
+    repoUrl: "https://github.com/hammadrizvi-dev/Java-Core-and-OOP"
   },
   "chatify": {
     eyebrow: "Full-Stack · Real-Time Web App",
-    title: "Chatify — Real-Time Messaging App",
+    title: "Chatify | Real-Time Messaging App",
     summary:
-      "WhatsApp-inspired real-time messaging platform built with Node.js, Express, MongoDB, Socket.IO, and secure JWT authentication.",
+      "Real-time messaging platform built with Node.js, Express 5, MongoDB, Socket.IO, and JWT authentication.",
     highlights: [
-      "Bi-directional instant messaging and live online status powered by Socket.IO.",
-      "REST API with Express, MongoDB schemas (User, Message), and JWT-based route protection.",
-      "Includes media upload middleware and a step-by-step DEPLOY_GUIDE.md."
+      "Bi-directional instant messaging, typing indicators, read receipts, delete-for-everyone events, and online presence via Socket.IO.",
+      "REST API with Express, MongoDB schemas (User, Message), JWT auth, and Multer file upload handling.",
+      "Includes Nodemailer OTP setup and deployment instructions in DEPLOY_GUIDE.md."
     ],
     code: `// Socket.IO Real-Time Message Handler (socket/socketHandler.js)
-io.on("connection", (socket) => {
-  socket.on("join_room", (userId) => {
-    socket.join(userId);
+socket.on("private message", async (data) => {
+  const newMsg = new Message({
+    sender: data.from, receiver: data.to, text: data.message
   });
-
-  socket.on("send_message", async ({ senderId, receiverId, text }) => {
-    const saved = await Message.create({ sender: senderId, receiver: receiverId, text });
-    io.to(receiverId).emit("receive_message", saved);
-  });
+  const savedMsg = await newMsg.save();
+  socket.emit("message_status", { msgId: data.msgId, status: "sent" });
+  if (users[data.to]) {
+    io.to(users[data.to]).emit("private message", { ...data, dbId: savedMsg._id });
+  }
 });`,
     repoUrl: "https://github.com/hammadrizvi-dev/Chatify"
   },
   "yt-video-studio": {
     eyebrow: "TypeScript · Remotion Video Studio",
-    title: "yt-video-studio — Automated Explainer Pipeline",
+    title: "yt-video-studio | Automated Explainer Pipeline",
     summary:
-      "Remotion + React + TypeScript studio generating short and documentary-style technical videos with automated audio sync and safe-zone audits.",
+      "Remotion + React + TypeScript studio generating short and technical video explainers with automated audio sync and safe-zone audits.",
     highlights: [
-      "Deterministic 1080x1920 and 16:9 scene composition built on Remotion and React 19.",
-      "CLI workflows for ESLint, TypeScript verification, studio bundles, and channel frame audits.",
-      "Automated voiceover and transcript synchronization across multi-scene explainer timelines."
+      "Deterministic 1080x1920 and 16:9 scene composition built on Remotion and React.",
+      "CLI workflows for ESLint, TypeScript verification, studio bundles, and frame audits.",
+      "Automated voiceover and transcript synchronization across multi-scene timelines."
     ],
     code: `# CLI quality & bundle checks in yt-video-studio
 npm run lint     # ESLint + TypeScript typecheck
@@ -115,13 +149,13 @@ npm run build    # Verify production Remotion bundle`,
   },
   "portfolio": {
     eyebrow: "Static Web · Custom Domain (hammadrizvi.tech)",
-    title: "hammadrizvi.tech — Editorial Portfolio",
+    title: "hammadrizvi.tech | Developer Portfolio",
     summary:
-      "Fast multi-page portfolio hosted on GitHub Pages with custom Cloudflare DNS, light/dark themes, live GitHub stats, and zero external framework bloat.",
+      "Fast multi-page portfolio hosted on GitHub Pages with custom domain DNS, light/dark themes, live GitHub stats, and zero framework bloat.",
     highlights: [
-      "Five cleanly structured pages: Home, Projects, Explainers, About, and printable Resume / CV.",
-      "Live GitHub API repo telemetry with clean static fallbacks and keyboard-accessible modals.",
-      "Hosts interactive whiteboard slide decks and verified daily technical assets."
+      "Five clean pages: Home, Projects, Explainers, About, and print-ready Resume / CV.",
+      "Live GitHub API repo telemetry with static fallbacks and keyboard-accessible modals.",
+      "Hosts interactive whiteboard slide decks and study notes."
     ],
     code: `// Live GitHub Telemetry in app.js
 const res = await fetch("https://api.github.com/users/hammadrizvi-dev");
@@ -179,21 +213,17 @@ FROM emp_active ea
 JOIN employees e ON e.employee_id = ea.employee_id
 CROSS JOIN active_req ar
 WHERE ea.active_cnt = ar.req_count;`,
-  python: `# Data-Science-Journey · Clean Relative Pipeline
+  python: `# Data-Science-Journey · Student Performance Correlation (100 rows)
 import pandas as pd
-import seaborn as sns
 
-df = pd.read_csv("../data/student_performance.csv")
-df["total_score"] = df["math score"] + df["reading score"] + df["writing score"]
+df = pd.read_csv("projects/student-performance-analysis/data/student_performance.csv")
+corr_study = df["study_hours"].corr(df["final_marks"])
+corr_att = df["attendance"].corr(df["final_marks"])
 
-# Parental education vs average performance
-cohort = (
-    df.groupby("parental level of education")["total_score"]
-      .mean()
-      .sort_values(ascending=False)
-)
-print(cohort.round(1))`,
-  ci: `# .github/workflows/sql-ci.yml — 116 Verified Queries on Every Push
+summary = df.groupby("gender")[["previous_marks", "final_marks"]].mean().round(1)
+print(f"Study corr: {corr_study:.2f} | Attendance corr: {corr_att:.2f}")
+print(summary)`,
+  ci: `# .github/workflows/sql-ci.yml (116 Verified Queries on Every Push)
 name: SQL Verification CI
 on: [push, pull_request]
 jobs:
