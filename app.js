@@ -7,11 +7,11 @@ const PROJECT_PREVIEWS = {
     eyebrow: "Python 3.12 · Verified Benchmarks & CS",
     title: "python-data-toolkit-2027",
     summary:
-      "Pure Python standard-library utilities, measured benchmarks, revision notes, and 35 pytest checks verified on every push in GitHub Actions.",
+      "Pure Python standard-library utilities, measured benchmarks, revision notes, and 41 pytest checks verified on every push in GitHub Actions.",
     highlights: [
       "01-event-frequency & 02-sliding-window: Counter (232.8x faster than list scan) and O(n) rolling mean (28.9x faster on 50,000 points).",
       "03-nested-json-flattener & 04-web-log-parser: Iterative stack flattener (safe past 1,200 depth) and Nginx log latency percentiles.",
-      "05-chunked-csv-processor & 06-regex-data-sanitizer: Constant-memory streaming CSV aggregation and compiled regex PII redaction."
+      "05-chunked-csv, 06-regex-sanitizer & 07-utc-normalizer: Streaming CSV aggregation, regex PII redaction, and ISO-8601 UTC normalization."
     ],
     code: `# Verified 02-sliding-window/sliding_window.py (112.02 ms -> 3.88 ms)
 def rolling_mean_sliding(values, window: int) -> list[float]:
