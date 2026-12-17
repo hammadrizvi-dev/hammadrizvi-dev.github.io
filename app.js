@@ -4,16 +4,16 @@
 
 const PROJECT_PREVIEWS = {
   "python-data-toolkit": {
-    eyebrow: "Python 3.12 · Verified Benchmarks & CS",
-    title: "python-data-toolkit-2027",
+    eyebrow: "Python 3.12 · Core, Libraries & Streamlit",
+    title: "Python-Journey",
     summary:
-      "Pure Python standard-library utilities, measured benchmarks, revision notes, and 41 pytest checks verified on every push in GitHub Actions.",
+      "Python Core internals, 7 pure stdlib data utilities, NumPy OLS & vectorization, Pandas cleaning pipelines, Matplotlib/Seaborn/Plotly visuals, a Streamlit Retail Workbench, and 7 visual PDF guides across 12 executed notebooks.",
     highlights: [
-      "01-event-frequency & 02-sliding-window: Counter (232.8x faster than list scan) and O(n) rolling mean (28.9x faster on 50,000 points).",
-      "03-nested-json-flattener & 04-web-log-parser: Iterative stack flattener (safe past 1,200 depth) and Nginx log latency percentiles.",
-      "05-chunked-csv, 06-regex-sanitizer & 07-utc-normalizer: Streaming CSV aggregation, regex PII redaction, and ISO-8601 UTC normalization."
+      "01-python-core: Containers/O(1) sets, yield tracemalloc streams, 6 pipeline traps + 7 tested stdlib utilities (Counter, O(n) sliding window, iterative JSON flattener, Nginx log parser, chunked CSV, regex PII sanitizer, UTC normalizer).",
+      "02-numpy & 03-pandas: Strides/views, 3-step broadcasting, Normal-Equation OLS, clinical trials & smartphone regex cleaning, agg vs transform, and time-series windows.",
+      "04-data-visualization & 05-streamlit-app: Matplotlib OO mosaic, Seaborn facets, Plotly interactive HTML exports, and an AppTest-verified Streamlit Superstore Workbench."
     ],
-    code: `# Verified 02-sliding-window/sliding_window.py (112.02 ms -> 3.88 ms)
+    code: `# Python-Journey · O(n) Sliding Window (01-python-core/toolkit/sliding_window.py)
 def rolling_mean_sliding(values, window: int) -> list[float]:
     running_sum = float(sum(values[:window]))
     means = [running_sum / window]
@@ -21,7 +21,7 @@ def rolling_mean_sliding(values, window: int) -> list[float]:
         running_sum += values[i] - values[i - window]
         means.append(running_sum / window)
     return means`,
-    repoUrl: "https://github.com/hammadrizvi-dev/Python-Journey/tree/main/01-python-core/toolkit"
+    repoUrl: "https://github.com/hammadrizvi-dev/Python-Journey"
   },
   "sql-journey": {
     eyebrow: "SQL · Automated GitHub Actions CI",
@@ -51,23 +51,23 @@ ORDER BY order_month;`,
     repoUrl: "https://github.com/hammadrizvi-dev/SQL-Journey"
   },
   "data-science-journey": {
-    eyebrow: "Python · Data Stack, Streamlit & EDA",
-    title: "Python-Journey",
+    eyebrow: "Data Science · Applied EDA & ML",
+    title: "Data-Science-Journey",
     summary:
-      "Consolidated Python repository combining 7 stdlib data utilities, NumPy OLS & benchmarks, Pandas clinical/smartphone cleaning, Matplotlib/Seaborn/Plotly visuals, Streamlit Retail Workbench, 7 PDF guides, and 4 applied EDA projects.",
+      "Applied Exploratory Data Analysis, RFM segmentation, feature engineering, and interpretable Scikit-Learn baselines across four real-world datasets.",
     highlights: [
-      "Superstore Retail (9,994 lines) & Telco Churn (7,043 accounts): Discount cliff >20% margin collapse, RFM segmentation, and 5-fold CV LogisticRegression (0.8455 ROC-AUC).",
-      "Titanic (891 rows, 38.38% survival) & Student Performance (100 rows, r=0.48 study_hours) with zero-error executed notebooks.",
-      "Interactive Streamlit Margin & Discount Workbench + 12 pytest checks (including AppTest) verified via scripts/verify_all.py."
+      "Superstore Retail (9,994 lines / 5,009 orders): Diagnosed >20% discount margin collapse (-15.3% to -77.4%), RFM customer segmentation, and yearly cohorts.",
+      "IBM Telco Churn (7,043 accounts): Fixed TotalCharges blanks, quantified contract churn disparity (42.7% vs 2.8%), and reached 0.8455 ± 0.0108 5-fold CV ROC-AUC.",
+      "Titanic (891 rows, 38.38% survival, IndividualFare) & Student Performance (100 rows, study_hours r = 0.480, 0 IQR outliers)."
     ],
-    code: `# Python-Journey · Student Performance Correlation (100 rows)
+    code: `# Data-Science-Journey · Student Performance Correlation (100 rows)
 import pandas as pd
 
 df = pd.read_csv("data/student_performance.csv")
 print("Mean final marks:", round(df["final_marks"].mean(), 1))
-print("Study hours corr:", round(df["study_hours"].corr(df["final_marks"]), 2))
+print("Study hours corr:", round(df["study_hours"].corr(df["final_marks"]), 3))
 print(df.groupby("gender")[["previous_marks", "final_marks"]].mean().round(1))`,
-    repoUrl: "https://github.com/hammadrizvi-dev/Python-Journey"
+    repoUrl: "https://github.com/hammadrizvi-dev/Data-Science-Journey"
   },
   "c-dsa-foundations": {
     eyebrow: "C11 & C++17 · Automated CI",
@@ -168,7 +168,7 @@ if (typeof data.public_repos === "number") {
 };
 
 const CODE_SNIPPETS = {
-  toolkit: `# python-data-toolkit-2027 · O(n) Sliding Window (28.9x faster, pytest CI)
+  toolkit: `# Python-Journey · O(n) Sliding Window (01-python-core/toolkit/sliding_window.py)
 def rolling_mean_sliding(values, window: int) -> list[float]:
     if window <= 0:
         raise ValueError("window must be positive")
@@ -213,7 +213,7 @@ FROM emp_active ea
 JOIN employees e ON e.employee_id = ea.employee_id
 CROSS JOIN active_req ar
 WHERE ea.active_cnt = ar.req_count;`,
-  python: `# Python-Journey · Student Performance Correlation (100 rows)
+  python: `# Data-Science-Journey · Student Performance Correlation (100 rows)
 import pandas as pd
 
 df = pd.read_csv("data/student_performance.csv")
