@@ -21,7 +21,7 @@ def rolling_mean_sliding(values, window: int) -> list[float]:
         running_sum += values[i] - values[i - window]
         means.append(running_sum / window)
     return means`,
-    repoUrl: "https://github.com/hammadrizvi-dev/python-data-toolkit-2027"
+    repoUrl: "https://github.com/hammadrizvi-dev/Python-Journey/tree/main/01-python-core/toolkit"
   },
   "sql-journey": {
     eyebrow: "SQL · Automated GitHub Actions CI",
@@ -51,23 +51,23 @@ ORDER BY order_month;`,
     repoUrl: "https://github.com/hammadrizvi-dev/SQL-Journey"
   },
   "data-science-journey": {
-    eyebrow: "Python · EDA, Pandas & Visualization",
-    title: "Data-Science-Journey",
+    eyebrow: "Python · Data Stack, Streamlit & EDA",
+    title: "Python-Journey",
     summary:
-      "Structured repository combining Python OOP & 4 CLI mini-projects, NumPy vectorization benchmarks, Pandas healthcare/smartphone cleaning, Visualization, and EDA case studies.",
+      "Consolidated Python repository combining 7 stdlib data utilities, NumPy OLS & benchmarks, Pandas clinical/smartphone cleaning, Matplotlib/Seaborn/Plotly visuals, Streamlit Retail Workbench, 7 PDF guides, and 4 applied EDA projects.",
     highlights: [
-      "Student Performance EDA (100 rows): Mean final score 64.3 with study_hours (r = 0.48) and attendance (r = 0.39) correlation plots.",
-      "Titanic Survival EDA (891 rows): Overall 38.4% survival, ranging from 96.8% (Class 1 Female) to 13.5% (Class 3 Male).",
-      "NumPy Vectorization: ndarray * 1.18 + 5.0 across 200,000 floats ran in 2.27 ms vs 22.69 ms Python loop (10.0x faster), with pytest checks passing in CI."
+      "Superstore Retail (9,994 lines) & Telco Churn (7,043 accounts): Discount cliff >20% margin collapse, RFM segmentation, and 5-fold CV LogisticRegression (0.8455 ROC-AUC).",
+      "Titanic (891 rows, 38.38% survival) & Student Performance (100 rows, r=0.48 study_hours) with zero-error executed notebooks.",
+      "Interactive Streamlit Margin & Discount Workbench + 12 pytest checks (including AppTest) verified via scripts/verify_all.py."
     ],
-    code: `# Student Performance EDA & Correlation Check (100 rows)
+    code: `# Python-Journey · Student Performance Correlation (100 rows)
 import pandas as pd
 
-df = pd.read_csv("projects/student-performance-analysis/data/student_performance.csv")
+df = pd.read_csv("data/student_performance.csv")
 print("Mean final marks:", round(df["final_marks"].mean(), 1))
 print("Study hours corr:", round(df["study_hours"].corr(df["final_marks"]), 2))
 print(df.groupby("gender")[["previous_marks", "final_marks"]].mean().round(1))`,
-    repoUrl: "https://github.com/hammadrizvi-dev/Data-Science-Journey"
+    repoUrl: "https://github.com/hammadrizvi-dev/Python-Journey"
   },
   "c-dsa-foundations": {
     eyebrow: "C11 & C++17 · Automated CI",
@@ -213,10 +213,10 @@ FROM emp_active ea
 JOIN employees e ON e.employee_id = ea.employee_id
 CROSS JOIN active_req ar
 WHERE ea.active_cnt = ar.req_count;`,
-  python: `# Data-Science-Journey · Student Performance Correlation (100 rows)
+  python: `# Python-Journey · Student Performance Correlation (100 rows)
 import pandas as pd
 
-df = pd.read_csv("projects/student-performance-analysis/data/student_performance.csv")
+df = pd.read_csv("data/student_performance.csv")
 corr_study = df["study_hours"].corr(df["final_marks"])
 corr_att = df["attendance"].corr(df["final_marks"])
 
