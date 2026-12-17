@@ -5,7 +5,7 @@ Source code for my personal website at [hammadrizvi.tech](https://hammadrizvi.te
 ## Pages and structure
 
 - [index.html](index.html): Home page, engineer dossier snapshot, selected projects, interactive code snippet tabs, and social links.
-- [projects.html](projects.html): Filterable catalog of all active projects (`python-data-toolkit-2027`, `SQL-Journey`, `Data-Science-Journey`, `Chatify`, `yt-video-studio`, `hammadrizvi.tech`) plus upcoming ML/RAG builds.
+- [projects.html](projects.html): Filterable catalog of all active projects (`Python-Journey`, `SQL-Journey`, `Data-Science-Journey`, `Chatify`, `yt-video-studio`, `hammadrizvi.tech`) plus upcoming ML/RAG builds.
 - [explainers.html](explainers.html): Interactive 16:9 slide decks (`explainers/sliding-window.html`) and visual study notes.
 - [about.html](about.html): Education background (B.Tech CS & Design at WCTM Farrukhnagar, MDU Rohtak) and hackathon experience.
 - [resume.html](resume.html): Clean printable 1-page CV (`window.print()` PDF export).
